@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youssef Ahmed Hassan Elbahrawy — CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0b1523;
+      color: #0f172a;
+      line-height: 1.5;
+      padding: 28px 16px 60px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar a, .toolbar button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(34, 199, 214, 0.45);
+      transition: all 0.18s ease;
+    }
+    .btn-back {
+      background: transparent;
+      color: #e2e8f0;
+    }
+    .btn-back:hover { background: rgba(255,255,255,0.08); }
+    .btn-print {
+      background: #22c7d6;
+      color: #070e18;
+      border-color: #22c7d6;
+    }
+    .btn-print:hover { background: #47d8e5; }
+
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 42px 46px;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #0e7490;
+      margin-bottom: 10px;
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+    .contact a { color: #0e7490; text-decoration: none; font-weight: 500; }
+
+    section { margin-bottom: 18px; }
+    section:last-child { margin-bottom: 0; }
+    h2 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+    p { font-size: 0.9rem; color: #334155; }
+
+    .entry { margin-bottom: 12px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+    .entry-title { font-size: 0.95rem; font-weight: 700; color: #0f172a; }
+    .entry-date { font-size: 0.82rem; font-weight: 600; color: #475569; }
+    .entry-sub { font-size: 0.86rem; font-weight: 600; color: #0e7490; margin-bottom: 4px; }
+
+    ul { padding-left: 18px; }
+    li { font-size: 0.88rem; color: #334155; margin-bottom: 3px; }
+
+    .skills-list {
+      display: grid;
+      gap: 5px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .skills-list strong { color: #0f172a; }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet {
+        max-width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 20px 26px;
+      }
+      @page { margin: 0.45in; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn-back" href="./index.html">← Back to Portfolio</a>
+    <button class="btn-print" type="button" onclick="window.print()">Download / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header>
+      <h1>Youssef Ahmed Hassan Elbahrawy</h1>
+      <div class="subtitle">AI Automation &amp; Systems Engineer</div>
+      <div class="contact">
+        <span>Cairo, Egypt</span>
+        <span>•</span>
+        <a href="mailto:yatoyoussef2006@gmail.com">yatoyoussef2006@gmail.com</a>
+        <span>•</span>
+        <span>Discord: iilunae</span>
+        <span>•</span>
+        <a href="https://github.com/iiilunae" target="_blank" rel="noopener">github.com/iiilunae</a>
+        <span>•</span>
+        <a href="https://yousef-portfolio-five.vercel.app/" target="_blank" rel="noopener">yousef-portfolio-five.vercel.app</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        AI Automation &amp; Systems Engineer focused on turning repetitive manual operations into reliable, automated pipelines. Experienced in designing multi-step n8n workflows, vendor-neutral AI agents (cloud &amp; local language models), REST API integrations, real-time bots with web dashboards, and lightweight desktop automation utilities. Committed to clean logic, structured data, error handling, and clear handoff documentation.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">B.Sc. in Information Technology — Mansoura University</div>
+          <div class="entry-date">Expected Graduation: 2028</div>
+        </div>
+        <p>Core foundations in software engineering, SQL &amp; relational database systems, web development, problem solving, and computer networking fundamentals.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Training &amp; Programs</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Digital Egypt Pioneers Initiative (DEPI) — AI &amp; Data Science Track</div>
+          <div class="entry-date">National Program (MCIT Egypt)</div>
+        </div>
+        <div class="entry-sub">Specialization: n8n AI Automation &amp; Workflow Design</div>
+        <ul>
+          <li>Hands-on training in building production-style automation pipelines, AI-assisted workflows, REST API integrations, and structured data processing.</li>
+          <li>Completed practical scenarios applying workflow orchestration, spreadsheet &amp; email automation, and chatbot development.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Multi-Platform AI Automation Portfolio</div>
+          <div class="entry-date"><a href="https://github.com/iiilunae/n8n-ai-automation-portfolio" target="_blank" rel="noopener">github.com/iiilunae/n8n-ai-automation-portfolio</a></div>
+        </div>
+        <ul>
+          <li>Engineered a 48-node autonomous publishing pipeline integrating file triggers, language model metadata enrichment, structured JSON validation, official social APIs, and relational database logging.</li>
+          <li>Built a 40-node analytics &amp; reporting workflow and a clean Python agent wrapper supporting deterministic cloud/local model execution plus a monitoring dashboard UI.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">FitCoach AI — Adaptive Nutrition System Architecture</div>
+          <div class="entry-date"><a href="https://github.com/iiilunae/fitcoach-ai-architecture" target="_blank" rel="noopener">github.com/iiilunae/fitcoach-ai-architecture</a></div>
+        </div>
+        <ul>
+          <li>Authored a full engineering specification and 8-week roadmap separating multimodal vision extraction from deterministic calculation logic on a zero-cost, self-hosted stack.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Moderation &amp; Music Bot + Web Control Dashboard</div>
+          <div class="entry-date"><a href="https://github.com/iiilunae/discord-mod-music-bot" target="_blank" rel="noopener">github.com/iiilunae/discord-mod-music-bot</a></div>
+        </div>
+        <ul>
+          <li>Built a modular Node.js community platform with service layers, role-hierarchy safety guards, audit logging, audio queues, and a live browser-based control panel.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">PulseSchedule — Reminder &amp; Calendar Dashboard</div>
+          <div class="entry-date"><a href="https://github.com/iiilunae/discord-scheduler-dashboard" target="_blank" rel="noopener">github.com/iiilunae/discord-scheduler-dashboard</a></div>
+        </div>
+        <ul>
+          <li>Developed a real-time scheduling bot with 7 recurrence modes synced instantaneously with a calendar-style web dashboard (light/dark themes) via WebSockets.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Windows Background Auto File Organizer</div>
+          <div class="entry-date"><a href="https://github.com/iiilunae/windows-auto-organizer" target="_blank" rel="noopener">github.com/iiilunae/windows-auto-organizer</a></div>
+        </div>
+        <ul>
+          <li>Created a silent PowerShell &amp; VBScript background utility that monitors directories and sorts files automatically at startup with structured execution logs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-list">
+        <div><strong>Automation &amp; AI:</strong> n8n Workflows, AI Agents, Cloud &amp; Local Language Models, Structured JSON Output, Vision AI Pipelines, Error Handling &amp; Logging</div>
+        <div><strong>APIs &amp; Integrations:</strong> REST APIs, Webhooks, OAuth2 Flows, Social Publishing APIs, Email &amp; Spreadsheet Automation, Messaging &amp; Community Bots</div>
+        <div><strong>Programming &amp; Data:</strong> Python, Node.js, JavaScript, SQL &amp; Relational Databases, HTML5, CSS3, PowerShell, VBScript, WebSockets</div>
+        <div><strong>Foundations &amp; Soft Skills:</strong> Networking Fundamentals, System Architecture Specs, Problem Solving, Critical &amp; Logical Thinking, Adaptability</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Freelance Profiles &amp; Languages</h2>
+      <p style="margin-bottom: 6px;">
+        <strong>Platforms:</strong>
+        <a href="https://www.upwork.com/freelancers/~01586d6b7dc00e0bc6" target="_blank" rel="noopener">Upwork</a> ·
+        <a href="https://mostaql.com/u/youssef_lunar" target="_blank" rel="noopener">Mostaql</a> ·
+        <a href="https://nafezly.com/u/youssefE" target="_blank" rel="noopener">Nafezly</a> ·
+        <a href="https://khamsat.com/user/youssefelbahrawy" target="_blank" rel="noopener">Khamsat</a>
+      </p>
+      <p><strong>Languages:</strong> Arabic (Native) | English (Professional Working Proficiency)</p>
+    </section>
+  </main>
+</body>
+</html>
