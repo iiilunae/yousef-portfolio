@@ -1,44 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Youssef Ahmed — AI Automation &amp; Systems Engineer</title>
+  <meta name="description" content="AI Automation &amp; Systems Engineer building reliable n8n workflows, autonomous AI agents, custom API integrations, and real-time web dashboards." />
+  <meta name="theme-color" content="#070E18" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070E18'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2322C7D6' stroke-width='2'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='32' fill='%2322C7D6'%3EY%3C/text%3E%3C/svg%3E" />
+
+  <!-- OpenGraph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yousef-portfolio-five.vercel.app/" />
+  <meta property="og:title" content="Youssef Ahmed — AI Automation &amp; Systems Engineer" />
+  <meta property="og:description" content="Turning repetitive manual operations into reliable automated pipelines, AI agents, bots, and real-time control dashboards." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Youssef Ahmed — AI Automation &amp; Systems Engineer" />
+  <meta name="twitter:description" content="Reliable n8n workflows, vendor-neutral AI agents, API integrations, and real-time dashboards." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
       --bg: #070E18;
-      --bg-surface: #0C1625;
-      --bg-card: #0F1C2E;
-      --bg-card-hover: #132238;
+      --bg-surface: #0B1523;
+      --bg-card: #0E1B2D;
+      --bg-card-hover: #13243B;
       --border: rgba(148, 184, 212, 0.14);
-      --border-hover: rgba(34, 199, 214, 0.42);
+      --border-strong: rgba(148, 184, 212, 0.24);
+      --border-teal: rgba(34, 199, 214, 0.48);
       --teal: #22C7D6;
-      --teal-soft: rgba(34, 199, 214, 0.1);
+      --teal-soft: rgba(34, 199, 214, 0.09);
       --gold: #C8A96A;
       --text: #F1F5F9;
       --text-secondary: #C6D3E1;
-      --text-muted: #8699B0;
+      --text-muted: #8497AE;
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --radius: 12px;
-      --max-w: 1180px;
+      --radius: 14px;
+      --max-w: 1200px;
     }
 
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
+    html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
-      background:
-        radial-gradient(ellipse 70% 45% at 78% -4%, rgba(34, 199, 214, 0.09), transparent 65%),
-        radial-gradient(ellipse 50% 40% at 8% 12%, rgba(200, 169, 106, 0.045), transparent 60%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 68% 42% at 80% -6%, rgba(34, 199, 214, 0.11), transparent 65%),
+        radial-gradient(ellipse 46% 36% at 6% 18%, rgba(200, 169, 106, 0.05), transparent 62%),
+        linear-gradient(rgba(148, 184, 212, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 184, 212, 0.028) 1px, transparent 1px);
+      background-size: auto, auto, 56px 56px, 56px 56px;
       color: var(--text);
       font-family: var(--font-sans);
       font-size: 16.5px;
@@ -49,6 +64,10 @@
 
     a { color: inherit; text-decoration: none; }
 
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(34, 199, 214, 0.35); border-radius: 99px; }
+
     .container {
       width: 100%;
       max-width: var(--max-w);
@@ -56,13 +75,24 @@
       padding: 0 28px;
     }
 
-    /* ── Navigation ── */
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Header / Navigation ── */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(7, 14, 24, 0.86);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 14, 24, 0.84);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -70,55 +100,59 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 72px;
-      gap: 24px;
+      height: 74px;
+      gap: 20px;
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.04em;
+      font-size: 1.02rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
-    .brand-mark {
+    .brand-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--teal);
-      display: inline-block;
+      box-shadow: 0 0 12px rgba(34, 199, 214, 0.7);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
       list-style: none;
     }
 
     .nav-links a {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-muted);
       transition: color 0.18s ease;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--text);
     }
 
     .nav-cta {
-      font-size: 0.88rem;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 700;
       color: var(--teal);
-      border: 1px solid rgba(34, 199, 214, 0.35);
+      border: 1px solid rgba(34, 199, 214, 0.4);
       background: var(--teal-soft);
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 8px;
-      transition: all 0.18s ease;
+      transition: all 0.2s ease;
     }
 
     .nav-cta:hover {
@@ -128,26 +162,30 @@
 
     /* ── Hero ── */
     .hero {
-      padding: 96px 0 84px;
+      padding: 96px 0 72px;
       border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.28fr 0.72fr;
-      gap: 56px;
+      grid-template-columns: 1.32fr 0.68fr;
+      gap: 52px;
       align-items: center;
     }
 
-    .status-line {
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 199, 214, 0.28);
+      background: var(--teal-soft);
       font-family: var(--font-mono);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--teal);
       letter-spacing: 0.04em;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .status-dot {
@@ -155,14 +193,14 @@
       height: 7px;
       border-radius: 50%;
       background: var(--teal);
+      box-shadow: 0 0 10px rgba(34, 199, 214, 0.8);
     }
 
     .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-size: clamp(2.6rem, 5.2vw, 4.25rem);
       font-weight: 800;
-      line-height: 1.09;
-      letter-spacing: -0.03em;
-      color: var(--text);
+      line-height: 1.07;
+      letter-spacing: -0.032em;
       margin-bottom: 22px;
     }
 
@@ -171,9 +209,9 @@
     }
 
     .hero-lead {
-      font-size: 1.12rem;
+      font-size: 1.13rem;
       color: var(--text-secondary);
-      max-width: 600px;
+      max-width: 610px;
       margin-bottom: 34px;
       line-height: 1.72;
     }
@@ -189,11 +227,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
+      padding: 13px 25px;
       border-radius: 9px;
       font-size: 0.96rem;
-      font-weight: 600;
-      transition: all 0.18s ease;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      cursor: pointer;
     }
 
     .btn-primary {
@@ -203,34 +242,40 @@
     }
 
     .btn-primary:hover {
-      background: #42d5e2;
-      border-color: #42d5e2;
+      background: #44d6e3;
+      border-color: #44d6e3;
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
       background: var(--bg-surface);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
     }
 
     .btn-secondary:hover {
-      border-color: var(--border-hover);
+      border-color: var(--border-teal);
       background: var(--bg-card);
+      transform: translateY(-1px);
     }
 
-    /* Profile Summary Card */
+    /* Executive Summary Panel */
     .summary-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(160deg, rgba(14, 27, 45, 0.94), rgba(11, 21, 35, 0.96));
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 28px;
+      padding: 30px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32);
     }
 
     .summary-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--gold);
       margin-bottom: 18px;
       padding-bottom: 12px;
@@ -242,14 +287,11 @@
       justify-content: space-between;
       align-items: baseline;
       padding: 11px 0;
-      border-bottom: 1px solid rgba(148, 184, 212, 0.08);
+      border-bottom: 1px solid rgba(148, 184, 212, 0.09);
       gap: 12px;
     }
 
-    .summary-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .summary-row:last-child { border-bottom: none; padding-bottom: 0; }
 
     .summary-key {
       font-size: 0.9rem;
@@ -258,15 +300,46 @@
 
     .summary-val {
       font-family: var(--font-mono);
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-size: 0.87rem;
+      font-weight: 600;
       color: var(--text);
       text-align: right;
     }
 
+    /* Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 56px;
+    }
+
+    .metric-box {
+      background: rgba(11, 21, 35, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .metric-num {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .metric-num span { color: var(--teal); }
+
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
     /* ── Sections ── */
     section {
-      padding: 84px 0;
+      padding: 88px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -281,19 +354,19 @@
 
     .section-label {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--teal);
       margin-bottom: 10px;
       display: block;
     }
 
     .section-head h2 {
-      font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+      font-size: clamp(1.9rem, 3.4vw, 2.55rem);
       font-weight: 800;
       letter-spacing: -0.025em;
-      line-height: 1.15;
+      line-height: 1.14;
     }
 
     .section-head p {
@@ -302,7 +375,71 @@
       font-size: 0.98rem;
     }
 
-    /* ── Projects ── */
+    /* ── Principle Banner ── */
+    .principle-bar {
+      background: linear-gradient(125deg, rgba(34, 199, 214, 0.08), var(--bg-surface) 55%);
+      border: 1px solid rgba(34, 199, 214, 0.24);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 32px 34px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .principle-bar blockquote {
+      font-size: clamp(1.06rem, 1.8vw, 1.24rem);
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .principle-bar cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Filter Bar ── */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* ── Projects Grid ── */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -316,18 +453,23 @@
       padding: 28px;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
     }
 
     .project-card:hover {
-      border-color: var(--border-hover);
+      border-color: var(--border-teal);
       background: var(--bg-card-hover);
+      transform: translateY(-2px);
     }
 
     .project-card.featured {
       grid-column: span 2;
-      background: linear-gradient(140deg, rgba(34, 199, 214, 0.06), var(--bg-card) 55%);
-      border-color: rgba(34, 199, 214, 0.25);
+      background: linear-gradient(135deg, rgba(34, 199, 214, 0.075), var(--bg-card) 52%);
+      border-color: rgba(34, 199, 214, 0.3);
+    }
+
+    .project-card.hidden {
+      display: none;
     }
 
     .proj-top {
@@ -340,9 +482,10 @@
 
     .proj-cat {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--teal);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .proj-index {
@@ -352,12 +495,11 @@
     }
 
     .project-card h3 {
-      font-size: 1.38rem;
+      font-size: 1.4rem;
       font-weight: 700;
       letter-spacing: -0.015em;
-      line-height: 1.28;
+      line-height: 1.26;
       margin-bottom: 10px;
-      color: var(--text);
     }
 
     .project-card p {
@@ -397,9 +539,9 @@
 
     .tag {
       font-family: var(--font-mono);
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
-      background: rgba(7, 14, 24, 0.7);
+      background: rgba(7, 14, 24, 0.75);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 6px;
@@ -410,7 +552,7 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--teal);
       display: inline-flex;
       align-items: center;
@@ -418,11 +560,44 @@
       transition: color 0.18s ease;
     }
 
-    .proj-link:hover {
-      color: var(--text);
+    .proj-link:hover { color: var(--text); }
+
+    /* ── Process Grid ── */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
     }
 
-    /* ── Skills ── */
+    .process-step {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .process-step h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .process-step p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Skills Grid ── */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -439,7 +614,6 @@
     .skill-group h3 {
       font-size: 1.08rem;
       font-weight: 700;
-      color: var(--text);
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
@@ -461,16 +635,16 @@
       border-radius: 7px;
     }
 
-    /* ── Contact ── */
+    /* ── Contact Panel ── */
     .contact-wrap {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 42px;
+      background: linear-gradient(145deg, rgba(14, 27, 45, 0.96), rgba(11, 21, 35, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 46px 42px;
     }
 
     .contact-wrap h2 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-size: clamp(1.8rem, 3.2vw, 2.4rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 10px;
@@ -478,9 +652,9 @@
 
     .contact-wrap p {
       color: var(--text-secondary);
-      max-width: 600px;
-      margin-bottom: 28px;
-      font-size: 1rem;
+      max-width: 620px;
+      margin-bottom: 30px;
+      font-size: 1.02rem;
     }
 
     .links-row {
@@ -493,12 +667,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
+      padding: 15px 20px;
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
       transition: all 0.18s ease;
     }
 
@@ -506,21 +680,19 @@
       border-color: var(--teal);
       background: var(--bg-card-hover);
       color: var(--teal);
+      transform: translateY(-1px);
     }
 
-    .link-tile span.arrow {
+    .link-tile .arrow {
       font-family: var(--font-mono);
       color: var(--text-muted);
-      font-size: 0.9rem;
     }
 
-    .link-tile:hover span.arrow {
-      color: var(--teal);
-    }
+    .link-tile:hover .arrow { color: var(--teal); }
 
     /* ── Footer ── */
     footer {
-      padding: 32px 0;
+      padding: 34px 0;
       color: var(--text-muted);
       font-size: 0.88rem;
     }
@@ -534,26 +706,28 @@
     }
 
     /* ── Responsive ── */
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .hero-grid,
       .projects-grid,
-      .skills-grid {
+      .skills-grid,
+      .principle-bar {
         grid-template-columns: 1fr;
       }
-      .project-card.featured {
-        grid-column: span 1;
+      .metrics-strip,
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .nav-links {
-        display: none;
-      }
-      .hero {
-        padding: 68px 0 60px;
-      }
-      section {
-        padding: 64px 0;
-      }
-      .contact-wrap {
-        padding: 28px 22px;
+      .project-card.featured { grid-column: span 1; }
+      .nav-links { display: none; }
+      .hero { padding: 68px 0 58px; }
+      section { padding: 64px 0; }
+      .contact-wrap { padding: 30px 22px; }
+    }
+
+    @media (max-width: 560px) {
+      .metrics-strip,
+      .process-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -562,80 +736,128 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <span class="brand-mark"></span>
+        <span class="brand-dot"></span>
         <span>Youssef Ahmed</span>
       </a>
       <ul class="nav-links">
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Accounts</a></li>
       </ul>
-      <a href="#contact" class="nav-cta">Get in Touch</a>
+      <a href="#contact" class="nav-cta">Hire Me →</a>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
     <div class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="status-line">
-            <span class="status-dot"></span>
-            <span>AI Automation &amp; Systems Engineer • Open for Projects</span>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>AI Automation &amp; Systems Engineer • Available for Work</span>
+            </div>
+            <h1>Engineering <span>reliable automation</span> that runs your operations.</h1>
+            <p class="hero-lead">
+              I build production-grade <strong>n8n workflows</strong>, autonomous <strong>AI agents</strong>, custom <strong>API integrations</strong>, and <strong>real-time web dashboards</strong> — replacing fragile manual processes with clean, maintainable systems.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">View Selected Work</a>
+              <a href="#contact" class="btn btn-secondary">All Profiles &amp; Hire</a>
+            </div>
           </div>
-          <h1>Building <span>reliable automation</span> for modern workflows.</h1>
-          <p class="hero-lead">
-            I design end-to-end <strong>n8n workflows</strong>, autonomous <strong>AI agents</strong>, custom <strong>API integrations</strong>, and <strong>real-time web dashboards</strong> that eliminate repetitive manual work and scale cleanly.
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View Selected Work</a>
-            <a href="#contact" class="btn btn-secondary">All Profiles &amp; Hire</a>
-          </div>
+
+          <aside class="summary-card">
+            <div class="summary-heading">
+              <span>Profile Snapshot</span>
+              <span>2026</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Primary Focus</span>
+              <span class="summary-val">AI Automation</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Orchestration</span>
+              <span class="summary-val">n8n · Webhooks</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Languages</span>
+              <span class="summary-val">Python · JS · SQL</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Model Approach</span>
+              <span class="summary-val">Cloud &amp; Local</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Delivery</span>
+              <span class="summary-val">Docs + Error Alerts</span>
+            </div>
+            <div class="summary-row">
+              <span class="summary-key">Availability</span>
+              <span class="summary-val" style="color: var(--teal);">Open</span>
+            </div>
+          </aside>
         </div>
 
-        <aside class="summary-card">
-          <div class="summary-heading">Profile Summary</div>
-          <div class="summary-row">
-            <span class="summary-key">Primary Focus</span>
-            <span class="summary-val">AI Automation</span>
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-num">48<span>+</span></div>
+            <div class="metric-label">Nodes in a single production-style automation workflow</div>
           </div>
-          <div class="summary-row">
-            <span class="summary-key">Largest Pipeline</span>
-            <span class="summary-val">48 Nodes</span>
+          <div class="metric-box">
+            <div class="metric-num">13<span></span></div>
+            <div class="metric-label">Public GitHub repositories covering automation, bots &amp; UI</div>
           </div>
-          <div class="summary-row">
-            <span class="summary-key">Public Repositories</span>
-            <span class="summary-val">05+ Projects</span>
+          <div class="metric-box">
+            <div class="metric-num">24<span>/7</span></div>
+            <div class="metric-label">Background scheduling, syncing &amp; automated reporting</div>
           </div>
-          <div class="summary-row">
-            <span class="summary-key">Core Stack</span>
-            <span class="summary-val">n8n · APIs · Code</span>
+          <div class="metric-box">
+            <div class="metric-num">0<span>%</span></div>
+            <div class="metric-label">Vendor lock-in — designed for clean handoff &amp; flexibility</div>
           </div>
-          <div class="summary-row">
-            <span class="summary-key">Model Approach</span>
-            <span class="summary-val">Cloud &amp; Local</span>
-          </div>
-          <div class="summary-row">
-            <span class="summary-key">Availability</span>
-            <span class="summary-val" style="color: var(--teal);">Available</span>
-          </div>
-        </aside>
+        </div>
       </div>
     </div>
+
+    <!-- Engineering Principle -->
+    <section style="padding: 56px 0;">
+      <div class="container reveal">
+        <div class="principle-bar">
+          <div>
+            <blockquote>
+              “Use language models where judgment and language understanding matter — and use deterministic code, structured schemas, and database rules everywhere precision is required.”
+            </blockquote>
+            <cite>Core Architecture Principle</cite>
+          </div>
+          <a href="#process" class="btn btn-secondary">How I Work →</a>
+        </div>
+      </div>
+    </section>
 
     <!-- Projects -->
     <section id="projects">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <span class="section-label">Selected Work</span>
             <h2>Projects &amp; Systems</h2>
           </div>
-          <p>Production-style automation pipelines, modular bot platforms, technical specs, and desktop utilities available to inspect on GitHub.</p>
+          <p>Filter by discipline to inspect live sanitized workflows, architecture specifications, bot platforms, and utilities on GitHub.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Project categories">
+          <button class="filter-btn active" data-filter="all" type="button">All (5)</button>
+          <button class="filter-btn" data-filter="automation" type="button">AI Automation</button>
+          <button class="filter-btn" data-filter="architecture" type="button">Architecture</button>
+          <button class="filter-btn" data-filter="bots" type="button">Bots &amp; Dashboards</button>
+          <button class="filter-btn" data-filter="utilities" type="button">Utilities</button>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card featured">
+          <article class="project-card featured reveal" data-category="automation">
             <div class="proj-top">
               <span class="proj-cat">Flagship • AI Automation</span>
               <span class="proj-index">01</span>
@@ -643,8 +865,8 @@
             <h3>Multi-Platform AI Automation Portfolio</h3>
             <p>A curated suite of sanitized n8n workflows and Python utilities covering autonomous short-form video publishing, AI content enrichment, analytics reporting, structured document extraction, and auto-reply monitoring.</p>
             <ul class="proj-list">
-              <li><strong>48-node Core Publishing Pipeline:</strong> Triggered on file upload, enriches metadata with language models, enforces structured JSON output, publishes across social platforms via official APIs, and logs execution status to a relational database.</li>
-              <li><strong>40-node Insights &amp; Reporting Workflow:</strong> Gathers performance metrics, summarizes trends using language models, and sends automated spreadsheet &amp; email reports.</li>
+              <li><strong>48-node Core Publishing Pipeline:</strong> Triggered on file upload, enriches metadata with language models, enforces structured JSON output, publishes across social platforms via official APIs, and logs status to a relational database.</li>
+              <li><strong>40-node Insights &amp; Reporting Workflow:</strong> Gathers performance metrics, summarizes trends using language models, and delivers automated spreadsheet &amp; email reports.</li>
               <li><strong>Cloud &amp; Local Model Wrapper:</strong> Clean Python agent class supporting deterministic execution and structured JSON output, paired with a monitoring dashboard UI.</li>
             </ul>
             <div class="tags">
@@ -657,10 +879,10 @@
               <span class="tag">SQL Database</span>
               <span class="tag">Python Dashboard</span>
             </div>
-            <a class="proj-link" href="https://github.com/iiilunae/n8n-ai-automation-portfolio" target="_blank" rel="noopener">View repository →</a>
+            <a class="proj-link" href="https://github.com/iiilunae/n8n-ai-automation-portfolio" target="_blank" rel="noopener">View repository on GitHub →</a>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal" data-category="architecture">
             <div class="proj-top">
               <span class="proj-cat">System Architecture</span>
               <span class="proj-index">02</span>
@@ -680,7 +902,7 @@
             <a class="proj-link" href="https://github.com/iiilunae/fitcoach-ai-architecture" target="_blank" rel="noopener">View architecture docs →</a>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal" data-category="bots">
             <div class="proj-top">
               <span class="proj-cat">Full-Stack Bot</span>
               <span class="proj-index">03</span>
@@ -697,10 +919,10 @@
               <span class="tag">REST Server</span>
               <span class="tag">HTML / CSS / JS</span>
             </div>
-            <a class="proj-link" href="https://github.com/iiilunae/discord-mod-music-bot" target="_blank" rel="noopener">View repository →</a>
+            <a class="proj-link" href="https://github.com/iiilunae/discord-mod-music-bot" target="_blank" rel="noopener">View repository on GitHub →</a>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal" data-category="bots">
             <div class="proj-top">
               <span class="proj-cat">Scheduler &amp; Dashboard</span>
               <span class="proj-index">04</span>
@@ -717,10 +939,10 @@
               <span class="tag">Recurrence Engine</span>
               <span class="tag">Calendar UI</span>
             </div>
-            <a class="proj-link" href="https://github.com/iiilunae/discord-scheduler-dashboard" target="_blank" rel="noopener">View repository →</a>
+            <a class="proj-link" href="https://github.com/iiilunae/discord-scheduler-dashboard" target="_blank" rel="noopener">View repository on GitHub →</a>
           </article>
 
-          <article class="project-card">
+          <article class="project-card reveal" data-category="utilities">
             <div class="proj-top">
               <span class="proj-cat">Desktop Automation</span>
               <span class="proj-index">05</span>
@@ -736,8 +958,44 @@
               <span class="tag">VBScript</span>
               <span class="tag">Task Automation</span>
             </div>
-            <a class="proj-link" href="https://github.com/iiilunae/windows-auto-organizer" target="_blank" rel="noopener">View repository →</a>
+            <a class="proj-link" href="https://github.com/iiilunae/windows-auto-organizer" target="_blank" rel="noopener">View repository on GitHub →</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Process -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-label">Methodology</span>
+            <h2>How I Build Systems</h2>
+          </div>
+          <p>Every automation follows a structured engineering process so it stays reliable long after handoff.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <span class="step-num">01 / AUDIT</span>
+            <h3>Map the Workflow</h3>
+            <p>Break down triggers, bottlenecks, edge cases, and manual steps before touching a single node or line of code.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">02 / BUILD</span>
+            <h3>Orchestrate &amp; Integrate</h3>
+            <p>Connect APIs, webhooks, databases, and language models using clean, modular logic and structured JSON outputs.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">03 / HARDEN</span>
+            <h3>Validate &amp; Guard</h3>
+            <p>Add retries, error-alert paths, strict schema checks, and sanitized environment configs to prevent silent failures.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="step-num">04 / HANDOFF</span>
+            <h3>Document &amp; Deliver</h3>
+            <p>Deliver clear documentation, `.env.example` templates, and a clean walkthrough so your team can run and extend it easily.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -745,7 +1003,7 @@
     <!-- Skills -->
     <section id="skills">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
             <span class="section-label">Capabilities</span>
             <h2>Core Skills</h2>
@@ -754,7 +1012,7 @@
         </div>
 
         <div class="skills-grid">
-          <div class="skill-group">
+          <div class="skill-group reveal">
             <h3>AI Automation &amp; Workflows</h3>
             <div class="skill-items">
               <span class="skill-item">n8n Workflows</span>
@@ -767,7 +1025,7 @@
             </div>
           </div>
 
-          <div class="skill-group">
+          <div class="skill-group reveal">
             <h3>APIs, Integrations &amp; Bots</h3>
             <div class="skill-items">
               <span class="skill-item">REST APIs</span>
@@ -779,7 +1037,7 @@
             </div>
           </div>
 
-          <div class="skill-group">
+          <div class="skill-group reveal">
             <h3>Backend, Data &amp; Scripting</h3>
             <div class="skill-items">
               <span class="skill-item">Python</span>
@@ -792,7 +1050,7 @@
             </div>
           </div>
 
-          <div class="skill-group">
+          <div class="skill-group reveal">
             <h3>Web UI &amp; Documentation</h3>
             <div class="skill-items">
               <span class="skill-item">HTML5 &amp; CSS3</span>
@@ -809,10 +1067,10 @@
 
     <!-- Contact -->
     <section id="contact" style="border-bottom: none;">
-      <div class="container">
+      <div class="container reveal">
         <div class="contact-wrap">
           <h2>Ready to streamline your workflow?</h2>
-          <p>Reach out or hire me directly on any of my freelance platforms, or explore my public code on GitHub.</p>
+          <p>Reach out or hire me directly through any of my freelance platforms, or explore my public repositories on GitHub.</p>
 
           <div class="links-row">
             <a class="link-tile" href="https://www.upwork.com/freelancers/~01586d6b7dc00e0bc6" target="_blank" rel="noopener">
@@ -839,8 +1097,59 @@
   <footer>
     <div class="container footer-inner">
       <span>© 2026 Youssef Ahmed — AI Automation &amp; Systems Engineer</span>
-      <span>Midnight Slate Edition</span>
+      <span>Built for reliability &amp; clarity.</span>
     </div>
   </footer>
+
+  <script>
+    // Project category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+          if (filter !== 'all' && match) {
+            card.style.gridColumn = 'span 2';
+          } else {
+            card.style.gridColumn = '';
+          }
+        });
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 160) {
+          current = sec.id;
+        }
+      });
+      navAnchors.forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    }, { passive: true });
+  </script>
 </body>
 </html>
